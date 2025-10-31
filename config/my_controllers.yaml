@@ -1,0 +1,22 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+    
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster 
+    
+    joint_controller:
+      type: position_controllers/JointGroupPositionController
+
+joint_controller:
+  ros__parameters:
+    joints:
+      - base_link_link1
+      - link1_link2
+      # - link2_link3
+      # - link3_link4
+      # - link4_link5
+      # - link5_tcp_connector
+      # - tcp_connector_gripper_right
+      # - tcp_connector_gripper_left

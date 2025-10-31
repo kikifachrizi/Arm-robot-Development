@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="cobot">
+    <xacro:arg name="controllers_yaml" default="$(find my_own_arm)/config/my_controllers.yaml"/>
+    <xacro:include filename="cobot.xacro"/>
+    <xacro:include filename="gazebo_control.xacro"/>
+</robot>
