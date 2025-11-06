@@ -30,7 +30,7 @@
                     axis="0.0 1.0 0.0" limit_l="-2.5" limit_u="2.5" limit_e="1000" limit_v="0.5" 
                     origin_xyz="0.0 0.1 0.214" origin_rpy="0.0 0.0 0.0" />
 
-   <!-- <xacro:cobot_link_cylinder name="link3" origin_xyz="0.0 0.0 0.340" origin_rpy="0.0 0.0 0.0" 
+   <xacro:cobot_link_cylinder name="link3" origin_xyz="0.0 0.0 0.340" origin_rpy="0.0 0.0 0.0" 
                             radius="0.05" length="0.680" 
                             mass="2" ixx="0.4816" ixy="0" ixz="0" iyy="0" iyz="0" izz="0.4816"/>
    <xacro:cobot_joint name="link2_link3" type="revolute" parent="link2" child="link3" 
@@ -49,28 +49,54 @@
                             mass="2" ixx="0.4816" ixy="0" ixz="0" iyy="0" iyz="0" izz="0.4816"/>
    <xacro:cobot_joint name="link4_link5" type="revolute" parent="link4" child="link5" 
                     axis="1.0 0.0 0.0" limit_l="-3.14" limit_u="3.14" limit_e="1000" limit_v="0.5" 
-                    origin_xyz="0.0 0.0 0.180" origin_rpy="0.0 1.57 0.0" /> -->
+                    origin_xyz="0.0 0.0 0.180" origin_rpy="0.0 1.57 0.0" />
 <!-- end effector -->
-   <!-- <xacro:cobot_link_box name="tcp_connector" origin_xyz="0.0 0.0 0.0125" origin_rpy="0.0 0.0 0.0" 
+   <xacro:cobot_link_box name="tcp_connector" origin_xyz="0.0 0.0 0.065" origin_rpy="0.0 0.0 0.0" 
                             size="0.03 0.150 0.03" 
                             mass="1" ixx="0.00195" ixy="0" ixz="0" iyy="0.00195" iyz="0" izz="0.00015"/>
    <xacro:cobot_joint name="link5_tcp_connector" type="revolute" parent="link5" child="tcp_connector" 
                     axis="0.0 0.0 1.0" limit_l="-3.14" limit_u="3.14" limit_e="1000" limit_v="0.5" 
                     origin_xyz="0.0 0.0 0.120" origin_rpy="0.0 0.0 0.0" />
 
-   <xacro:cobot_link_box name="gripper_right" origin_xyz="0.0 0.0 0.05" origin_rpy="0.0 0.0 0.0" 
+   <xacro:cobot_link_box name="gripper_right" origin_xyz="0.0 0.0 0.075" origin_rpy="0.0 0.0 0.0" 
                             size="0.01 0.01 0.1" 
                             mass="0.5" ixx="0.00042" ixy="0" ixz="0" iyy="0.00042" iyz="0" izz="0.0000083"/>
-   <xacro:cobot_joint name="tcp_connector_gripper_right" type="prismatic" parent="tcp_connector" child="gripper_right" 
-                    axis="0.0 1.0 0.0" limit_l="0" limit_u="0.055" limit_e="1000" limit_v="0.5" 
-                    origin_xyz="0.0 -0.065 0.03" origin_rpy="0.0 0.0 0.0" />
+   <joint name="tcp_connector_gripper_right" type="prismatic">
+        <parent link="tcp_connector"/>
+        <child link="gripper_right"/>
+        <axis xyz="0.0 1.0 0.0"/>
+        <limit lower="0.0" upper="0.055" effort="1000" velocity="0.5"/>
+        <origin xyz="0.0 -0.065 0.03" rpy="0.0 0.0 0.0"/>
+        <dynamics damping="10.0" friction="1.0"/>
+    </joint> 
+    <gazebo reference="tcp_connector_gripper_right">
+        <mu1>5.0</mu1>          <!-- friksi -->
+        <mu2>5.0</mu2>
+        <kp>20000.0</kp>        <!-- stiffness kontak -->
+        <kd>5.0</kd>            <!-- damping kontak -->
+        <max_vel>0.1</max_vel>  <!-- biar gerak kontak halus -->
+        <min_depth>0.001</min_depth>
+    </gazebo>
 
-   <xacro:cobot_link_box name="gripper_left" origin_xyz="0.0 0.0 0.05" origin_rpy="0.0 0.0 0.0" 
+
+   <xacro:cobot_link_box name="gripper_left" origin_xyz="0.0 0.0 0.075" origin_rpy="0.0 0.0 0.0" 
                             size="0.01 0.01 0.1" 
                             mass="0.5" ixx="0.00042" ixy="0" ixz="0" iyy="0.00042" iyz="0" izz="0.0000083"/>
-   <xacro:cobot_joint name="tcp_connector_gripper_left" type="prismatic" parent="tcp_connector" child="gripper_left" 
-                    axis="0.0 1.0 0.0" limit_l="0" limit_u="-0.055" limit_e="1000" limit_v="0.5" 
-                    origin_xyz="0.0 0.065 0.03" origin_rpy="0.0 0.0 0.0" /> -->
-
-
+   <joint name="tcp_connector_gripper_left" type="prismatic">
+        <parent link="tcp_connector"/>
+        <child link="gripper_left"/>
+        <axis xyz="0.0 1.0 0.0"/>
+        <limit lower="-0.055" upper="0.0" effort="1000" velocity="0.5"/>
+        <dynamics damping="10.0" friction="1.0"/>
+        <origin xyz="0.0 0.065 0.03" rpy="0.0 0.0 0.0"/>
+        <mimic joint="tcp_connector_gripper_right" multiplier="1" offset="0"/>
+    </joint> 
+    <gazebo reference="tcp_connector_gripper_left">
+        <mu1>5.0</mu1>          
+        <mu2>5.0</mu2>
+        <kp>20000.0</kp>        
+        <kd>5.0</kd>            
+        <max_vel>0.1</max_vel>  
+        <min_depth>0.001</min_depth>
+    </gazebo>
 </robot>

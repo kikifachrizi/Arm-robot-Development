@@ -14,7 +14,7 @@
         <state_interface name="position"/>
         <state_interface name="velocity"/>
       </joint>      
-      <!-- <joint name="link2_link3">
+      <joint name="link2_link3">
         <command_interface name="position"/>
         <state_interface name="position"/>
         <state_interface name="velocity"/>
@@ -40,10 +40,11 @@
         <state_interface name="velocity"/>
       </joint>
       <joint name="tcp_connector_gripper_left">
-        <command_interface name="position"/>
+        <param name="mimic">tcp_connector_gripper_right</param>
+        <param name="multiplier">-1</param>
         <state_interface name="position"/>
         <state_interface name="velocity"/>
-      </joint> -->
+      </joint>
 
     </ros2_control>
 
